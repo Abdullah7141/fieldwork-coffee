@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+  <meta name="viewport" content="width=device-width,initial-scale=1" /><title>
+    Fieldwork • Offline</title
+  ><style>
+    body {
+      max-width: 600px;
+      margin: 30px auto;
+      padding: 20px;
+      font: 18px/1.6 system-ui;
+      background: #faf8ef;
+      color: #123f32;
+    }
+    img {
+      width: 100%;
+      border-radius: 14px;
+    }
+    h1 {
+      font: 44px Georgia;
+    }
+    a {
+      color: inherit;
+    }
+  </style>
+  <h1>Fieldwork Coffee</h1>
+  <p>Offline catalog · Reconnect to confirm stock or order.</p>
+  <img src="/daybreak.jpg" alt="Daybreak" />
+  <div id="list"></div>
+  <a href="/">Reconnect</a>
+  <script>
+    const files = [
+      "daybreak",
+      "common-ground",
+      "night-shift",
+      "sunbeam",
+      "ember",
+      "orchard",
+      "blue-hour",
+      "afterglow",
+    ];
+    let fav = JSON.parse(localStorage.getItem("fw:favorites") || "[]");
+    [
+      "Daybreak · Ethiopia · Light · 250 g · $14",
+      "Common Ground · Colombia · Medium · 250 g · $16",
+      "Night Shift · Brazil · Dark · 500 g · $18",
+      "Sunbeam \u00b7 Kenya \u00b7 Light \u00b7 250 g \u00b7 $17",
+      "Ember \u00b7 Indonesia \u00b7 Dark \u00b7 500 g \u00b7 $21",
+      "Orchard \u00b7 Guatemala \u00b7 Medium \u00b7 250 g \u00b7 $17",
+      "Blue Hour \u00b7 Rwanda \u00b7 Light \u00b7 250 g \u00b7 $19",
+      "Afterglow \u00b7 Peru \u00b7 Dark \u00b7 500 g \u00b7 $22",
+    ].forEach((x, i) => {
+      let p = document.createElement("p");
+      p.textContent = (fav.includes(i) ? "♥ " : "") + x;
+      const img = document.createElement("img");
+      img.src = "/coffees/" + files[i] + ".jpg";
+      img.alt = files[i];
+      img.style.width = "84px";
+      img.style.verticalAlign = "middle";
+      img.style.marginRight = "14px";
+      p.prepend(img);
+      document.querySelector("#list").append(p);
+    });
+  </script>
+</html>
